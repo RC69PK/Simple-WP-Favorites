@@ -1,0 +1,35 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "simple-wp-favorites/saved-list",
+  "version": "1.0.0",
+  "title": "Saved Favorites",
+  "category": "widgets",
+  "icon": "heart",
+  "description": "Shows the items the current visitor has saved, as a grid of cards. Put it on your favorites page.",
+  "keywords": [ "favorite", "saved", "wishlist", "list" ],
+  "textdomain": "simple-wp-favorites",
+  "supports": {
+    "html": false,
+    "align": [ "wide", "full" ],
+    "spacing": { "margin": true }
+  },
+  "attributes": {
+    "postType": {
+      "type": "string",
+      "default": "post"
+    },
+    "columns": {
+      "type": "integer",
+      "default": 4
+    },
+    "emptyMessage": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "editorScript": "swpf-editor",
+  "style": "swpf-style",
+  "viewScript": "swpf-view",
+  "render": "file:./render.php"
+}
