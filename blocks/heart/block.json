@@ -1,0 +1,29 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "simple-wp-favorites/heart",
+  "version": "1.0.0",
+  "title": "Favorite Heart",
+  "category": "widgets",
+  "icon": "heart",
+  "description": "A heart button visitors click to save this post to their favorites. Place it in a Query Loop card or a single template.",
+  "keywords": [ "favorite", "heart", "like", "save", "wishlist", "bookmark" ],
+  "textdomain": "simple-wp-favorites",
+  "usesContext": [ "postId", "postType", "queryId" ],
+  "supports": {
+    "html": false,
+    "align": false,
+    "spacing": { "margin": true }
+  },
+  "attributes": {
+    "position": {
+      "type": "string",
+      "enum": [ "auto", "overlay", "inline" ],
+      "default": "auto"
+    }
+  },
+  "editorScript": "swpf-editor",
+  "style": "swpf-style",
+  "viewScript": "swpf-view",
+  "render": "file:./render.php"
+}
