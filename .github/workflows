@@ -1,0 +1,28 @@
+name: Build release zip
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build plugin zip
+        run: |
+          mkdir -p dist/simple-wp-favorites
+          rsync -a --exclude-from=.distignore ./ dist/simple-wp-favorites/
+          cd dist
+          zip -r ../simple-wp-favorites.zip simple-wp-favorites
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: simple-wp-favorites.zip
+          generate_release_notes: true
