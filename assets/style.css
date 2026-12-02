@@ -1,0 +1,218 @@
+/* =====================================================
+   SIMPLE WP FAVORITES
+
+   Customise by overriding these variables (theme CSS or
+   Additional CSS), for example:
+     :root { --swpf-color: var(--wp--preset--color--primary); }
+
+   --swpf-color     liked heart + counter badge   (#e0245e)
+   --swpf-icon      unliked heart outline         (#444)
+   --swpf-bg        button background             (white 90%)
+   --swpf-size      button size                   (36px)
+   --swpf-offset    overlay distance from corner  (10px)
+   --swpf-gap       saved list grid gap           (1rem)
+   --swpf-ratio     saved card image ratio        (3 / 2)
+===================================================== */
+
+/* Screen-reader-only text (not every theme ships this class). */
+.swpf-sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* ---------- Heart button ---------- */
+
+.swpf-heart {
+	display: inline-block;
+	line-height: 0;
+}
+
+/* Floats over the top-right corner of the nearest positioned ancestor.
+   In a Query Loop that is the post item (made positioned just below). */
+.swpf-heart--overlay {
+	position: absolute;
+	top: var(--swpf-offset, 10px);
+	inset-inline-end: var(--swpf-offset, 10px);
+	z-index: 20;
+	isolation: isolate; /* paints above hover-zoomed card images */
+}
+
+.wp-block-post-template > .wp-block-post,
+.swpf-anchor {
+	position: relative;
+}
+
+.swpf-btn {
+	appearance: none;
+	box-sizing: border-box;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--swpf-size, 36px);
+	height: var(--swpf-size, 36px);
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--swpf-bg, rgba(255, 255, 255, 0.9));
+	color: var(--swpf-icon, #444);
+	line-height: 1;
+	cursor: pointer;
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+	transition: transform 0.15s ease;
+}
+
+.swpf-btn:hover {
+	transform: scale(1.08);
+}
+
+.swpf-btn:focus-visible {
+	outline: 2px solid var(--swpf-color, #e0245e);
+	outline-offset: 2px;
+}
+
+.swpf-icon {
+	width: calc(var(--swpf-size, 36px) * 0.6);
+	height: calc(var(--swpf-size, 36px) * 0.6);
+	display: block;
+}
+
+.swpf-icon path {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.5;
+	transition: fill 0.15s ease, stroke 0.15s ease;
+}
+
+.swpf-btn.is-liked .swpf-icon path {
+	fill: var(--swpf-color, #e0245e);
+	stroke: var(--swpf-color, #e0245e);
+}
+
+/* Used briefly after back/forward navigation so state corrections don't animate. */
+.swpf-no-transition .swpf-btn,
+.swpf-no-transition .swpf-icon path,
+.swpf-no-transition .swpf-counter-count {
+	transition: none !important;
+}
+
+/* ---------- Counter ---------- */
+
+.swpf-counter {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: inherit;
+	text-decoration: none;
+}
+
+.swpf-counter .swpf-icon {
+	width: 20px;
+	height: 20px;
+}
+
+.swpf-counter .swpf-icon path {
+	stroke-width: 2;
+}
+
+.swpf-counter-count {
+	position: absolute;
+	top: -6px;
+	inset-inline-end: -8px;
+	box-sizing: border-box;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 18px;
+	height: 18px;
+	padding: 0 4px;
+	border-radius: 999px;
+	background: var(--swpf-color, #e0245e);
+	color: #fff;
+	font-size: 0.7rem;
+	font-weight: 700;
+	line-height: 1;
+	opacity: 0;
+	transform: scale(0.5);
+	pointer-events: none;
+	transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.swpf-counter.has-items .swpf-counter-count {
+	opacity: 1;
+	transform: scale(1);
+}
+
+/* ---------- Saved list ---------- */
+
+.swpf-saved {
+	display: grid;
+	grid-template-columns: repeat(var(--swpf-columns, 4), minmax(0, 1fr));
+	gap: var(--swpf-gap, var(--wp--style--block-gap, 1rem));
+}
+
+@media (max-width: 782px) {
+	.swpf-saved {
+		grid-template-columns: repeat(min(var(--swpf-columns, 4), 2), minmax(0, 1fr));
+	}
+}
+
+.swpf-card {
+	position: relative;
+	transition: opacity 0.15s ease;
+}
+
+.swpf-card-link {
+	display: block;
+	color: inherit;
+	text-decoration: none;
+}
+
+.swpf-card-img {
+	display: block;
+	width: 100%;
+	aspect-ratio: var(--swpf-ratio, 3 / 2);
+	object-fit: cover;
+	margin: 0;
+}
+
+.swpf-card-img--empty {
+	background: rgba(127, 127, 127, 0.15);
+}
+
+.swpf-card-title {
+	display: block;
+	padding: 0.6rem 0;
+	font-weight: 600;
+}
+
+.swpf-card .swpf-btn {
+	position: absolute;
+	top: var(--swpf-offset, 10px);
+	inset-inline-end: var(--swpf-offset, 10px);
+	z-index: 5;
+}
+
+.swpf-empty,
+.swpf-loading {
+	grid-column: 1 / -1;
+	margin: 0;
+	opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.swpf-btn,
+	.swpf-icon path,
+	.swpf-counter-count,
+	.swpf-card {
+		transition: none;
+	}
+}
