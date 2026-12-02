@@ -1,0 +1,27 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "simple-wp-favorites/counter",
+  "version": "1.0.0",
+  "title": "Favorites Counter",
+  "category": "widgets",
+  "icon": "heart",
+  "description": "A heart icon with a live badge showing how many items the visitor has saved. Links to your favorites page.",
+  "keywords": [ "favorite", "heart", "counter", "wishlist", "header" ],
+  "textdomain": "simple-wp-favorites",
+  "supports": {
+    "html": false,
+    "align": false,
+    "spacing": { "margin": true }
+  },
+  "attributes": {
+    "pageId": {
+      "type": "integer",
+      "default": 0
+    }
+  },
+  "editorScript": "swpf-editor",
+  "style": "swpf-style",
+  "viewScript": "swpf-view",
+  "render": "file:./render.php"
+}
