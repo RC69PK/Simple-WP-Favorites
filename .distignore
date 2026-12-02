@@ -1,0 +1,10 @@
+/.git
+/.github
+/.wordpress-org
+/dist
+/node_modules
+/.gitignore
+/.distignore
+/README.md
+*.zip
+.DS_Store
